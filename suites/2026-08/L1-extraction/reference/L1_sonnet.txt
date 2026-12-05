@@ -1,0 +1,17 @@
+{
+  "sender": {"company": "合同会社アオゾラ・ワークス", "person": "田村圭吾", "email": "tamura@aozora-works.example.jp", "phone": "03-5555-0198"},
+  "invoice_number": "INV-2025-1042",
+  "po_number": "PO-8871",
+  "discrepancy": {
+    "item": "バナー制作",
+    "ordered_qty": 5,
+    "invoiced_qty": 6,
+    "unit_price_excl_tax": 24000
+  },
+  "correct_total_excl_tax": 500000,
+  "requested_actions": ["請求書の再発行", "支払期日の変更相談"],
+  "payment_due_original": "2025-11-30",
+  "payment_due_requested": "2025-12-15",
+  "reply_deadline": "2025-10-28",
+  "urgency": "high"
+}

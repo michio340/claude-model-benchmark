@@ -1,0 +1,57 @@
+[
+  {
+    "where": "allow",
+    "severity": "high",
+    "summary": "self._hits のフィルタと append をロックなしで行っており、モジュールの前提であるスレッドプールからの並行呼び出しに対して競合状態になる。同時実行で件数カウントが狂い、レート制限が正しく機能しない可能性がある。"
+  },
+  {
+    "where": "allow",
+    "severity": "medium",
+    "summary": "判定が `len(self._hits) <= self.capacity` になっており、フィルタ後の件数が capacity のときも許可してしまうため、実際には capacity+1 件まで通ってしまうオフバイワン。"
+  },
+  {
+    "where": "incr",
+    "severity": "high",
+    "summary": "クラスは「スレッドセーフな名前付きカウンタ」と明記されているが、incr は self._lock を取得せずに get→加算→代入を行っており、並行呼び出しで更新が失われる（lost update）。get() だけロックしても意味がない。"
+  },
+  {
+    "where": "retry_call",
+    "severity": "high",
+    "summary": "docstringは「IOError/TimeoutErrorのみ再試行し、回復不能なエラーは即座に送出する」と契約しているが、実装は `except Exception` で全ての例外を捕捉して再試行してしまい、入力不正などのエラーも握りつぶして遅延させる。"
+  },
+  {
+    "where": "retry_call",
+    "severity": "medium",
+    "summary": "`limit = timeout or 30.0` により timeout=0（「待たない」を意味すると docstring に明記）が falsy と判定され、意図に反してデフォルトの30秒が使われてしまう。"
+  },
+  {
+    "where": "retry_call",
+    "severity": "medium",
+    "summary": "deadline超過で最初のループの試行前に break した場合、last が None のままとなり `raise last` が `TypeError` を送出する。呼び出し元に元の失敗理由が伝わらない。"
+  },
+  {
+    "where": "_load_cache",
+    "severity": "medium",
+    "summary": "docstringは「壊れていれば呼び出し元に知らせる」と契約しているが、実装は例外を全て握りつぶして黙って空dictを返しており、破損とファイル未存在などを呼び出し元が区別・検知できない。"
+  },
+  {
+    "where": "_save_cache",
+    "severity": "medium",
+    "summary": "同一 path への書き込みが一時ファイル経由のアトミックリネームではなく直接書き込みのため、スレッドプールから並行に呼ばれると複数スレッドの書き込みが競合し、ファイルが破損・混在する恐れがある。"
+  },
+  {
+    "where": "_save_cache",
+    "severity": "low",
+    "summary": "with文を使わずopen/closeしており、json.dumpが例外を送出した場合にファイルハンドルがcloseされずリークする。"
+  },
+  {
+    "where": "verify_token",
+    "severity": "high",
+    "summary": "docstringで「タイミング攻撃を避けるため一定時間で比較すること」と明記されているのに、`supplied == expected` は先頭からの不一致で早期終了する通常の文字列比較であり、定数時間比較になっていない（hmac.compare_digest等が必要）。"
+  },
+  {
+    "where": "elapsed_ms",
+    "severity": "high",
+    "summary": "関数名とdocstringは経過ミリ秒を返すとしているが、`time.time() - start` は秒単位の値をそのまま返しており、1000倍されていないため単位が誤っている。"
+  }
+]

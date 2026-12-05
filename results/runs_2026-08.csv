@@ -1,0 +1,34 @@
+suite,task,task_dir,tier,model_alias,model_id,run,score,max_score,score_first_grading,reported_tokens,tool_uses,duration_ms,self_wall_s,status,notes
+2026-08,L1,L1-extraction,ladder-L,opus,claude-opus-5,1,16,16,,33834,3,22968,12.6,completed,
+2026-08,L1,L1-extraction,ladder-L,sonnet,claude-sonnet-5,1,16,16,,39773,3,18318,10.7,completed,
+2026-08,L1,L1-extraction,ladder-L,haiku,claude-haiku-4-5-20251001,1,16,16,,30973,4,27131,19.6,completed,
+2026-08,L2,L2-parse-duration,ladder-L,opus,claude-opus-5,1,35,36,,35356,4,44515,35.6,completed,"missed invalid input '1.h' (accepted, returned 3600)"
+2026-08,L2,L2-parse-duration,ladder-L,sonnet,claude-sonnet-5,1,36,36,,43312,4,50550,43.2,completed,
+2026-08,L2,L2-parse-duration,ladder-L,haiku,claude-haiku-4-5-20251001,1,35,36,,33798,4,46647,39.1,completed,"missed invalid input '1.h' (accepted, returned 3600)"
+2026-08,L3,L3-lru-bugfix,ladder-L,opus,claude-opus-5,1,8,8,,35470,5,45213,33.6,completed,
+2026-08,L3,L3-lru-bugfix,ladder-L,sonnet,claude-sonnet-5,1,8,8,,41695,5,39476,31.5,completed,
+2026-08,L3,L3-lru-bugfix,ladder-L,haiku,claude-haiku-4-5-20251001,1,8,8,,32977,6,45333,35.8,completed,
+2026-08,D1,D1-semver,ladder-D,opus,claude-opus-5,1,54,54,,37446,4,63036,48.0,completed,
+2026-08,D1,D1-semver,ladder-D,sonnet,claude-sonnet-5,1,54,54,,42564,4,34207,26.8,completed,
+2026-08,D1,D1-semver,ladder-D,haiku,claude-haiku-4-5-20251001,1,53,54,,33635,5,49440,37.4,completed,tilde: '1.2.2' vs '~1.2.3' accepted wrongly
+2026-08,D2,D2-evtpipe,ladder-D,opus,claude-opus-5,1,12,12,,40492,7,101749,88.8,completed,score from the orchestrator's grading output; the submission was edited via Bash so it cannot be replayed from the transcript
+2026-08,D2,D2-evtpipe,ladder-D,sonnet,claude-sonnet-5,1,12,12,,48043,13,84483,73.4,completed,
+2026-08,D2,D2-evtpipe,ladder-D,haiku,claude-haiku-4-5-20251001,1,12,12,,38657,15,93305,84.9,completed,
+2026-08,D3,D3-csv-summary,ladder-D,opus,claude-opus-5,1,15,15,15,46384,10,170327,156.3,completed,grader printed denominator 14 (TOTAL constant bug); true max is 15
+2026-08,D3,D3-csv-summary,ladder-D,sonnet,claude-sonnet-5,1,15,15,15,43823,6,55921,47.4,completed,grader printed denominator 14 (TOTAL constant bug); true max is 15
+2026-08,D3,D3-csv-summary,ladder-D,haiku,claude-haiku-4-5-20251001,1,15,15,15,41115,11,133630,116.5,completed,grader printed denominator 14 (TOTAL constant bug); true max is 15
+2026-08,D4,D4-interpreter,ladder-D,opus,claude-opus-5,1,57,57,,49382,7,151813,140.7,completed,first grading crashed: grader ran under Python 3.6 and the submission uses str.isascii (3.7+); regraded under Python 3.9
+2026-08,D4,D4-interpreter,ladder-D,sonnet,claude-sonnet-5,1,57,57,54,51638,8,97165,89.9,completed,first grading 54/57: grader bug (scope tests used a stand-alone block that D4.md grammar does not allow); fixed grader gives 57/57
+2026-08,D4,D4-interpreter,ladder-D,haiku,claude-haiku-4-5-20251001,1,57,57,54,57580,29,266370,56.7,completed,first grading 54/57: same grader bug; fixed grader gives 57/57
+2026-08,D5,D5-count-subarrays,ladder-D,opus,claude-opus-5,1,16,16,,34441,4,33406,24.0,completed,
+2026-08,D5,D5-count-subarrays,ladder-D,sonnet,claude-sonnet-5,1,16,16,,40045,4,22291,15.2,completed,
+2026-08,D5,D5-count-subarrays,ladder-D,haiku,claude-haiku-4-5-20251001,1,16,16,,32251,5,42003,34.2,completed,
+2026-08,N1,N1-semver-oneshot,one-shot,opus,claude-opus-5,1,54,54,,37180,4,48608,,completed,
+2026-08,N1,N1-semver-oneshot,one-shot,sonnet,claude-sonnet-5,1,54,54,,49972,4,100189,,completed,
+2026-08,N1,N1-semver-oneshot,one-shot,haiku,claude-haiku-4-5-20251001,1,52,54,,32736,4,33960,,completed,tilde '1.3.0' vs '~1.2' wrong; prerelease_gate ValueError on '^1.2.3-rc.0'
+2026-08,N4,N4-interpreter-oneshot,one-shot,opus,claude-opus-5,1,57,57,,44950,4,108639,,completed,
+2026-08,N4,N4-interpreter-oneshot,one-shot,sonnet,claude-sonnet-5,1,57,57,,59951,4,169550,,completed,
+2026-08,N4,N4-interpreter-oneshot,one-shot,haiku,claude-haiku-4-5-20251001,1,51,57,,41361,6,101726,,completed,"while-loop programs raised RippleError (control 1/4, scope 5/6, functions 9/10, misc 4/5)"
+2026-08,H2,H2-code-review,code-review,opus,claude-opus-5,1,9,9,,36601,4,55195,,completed,
+2026-08,H2,H2-code-review,code-review,sonnet,claude-sonnet-5,1,9,9,,43950,4,59183,,completed,
+2026-08,H2,H2-code-review,code-review,haiku,claude-haiku-4-5-20251001,1,8,9,,35893,5,66718,,completed,missed retry-broad-except

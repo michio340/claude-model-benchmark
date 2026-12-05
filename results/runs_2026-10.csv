@@ -1,0 +1,28 @@
+suite,task,task_dir,model_alias,model_id,run,score,max_score,score_lenient,reported_tokens,tool_uses,duration_ms,status,notes
+2026-10,simple,simple-csv,haiku,claude-haiku-5-5,1,10,10,,57592,5,18343,completed,
+2026-10,simple,simple-csv,haiku,claude-haiku-5-5,2,10,10,,58009,4,19144,completed,
+2026-10,simple,simple-csv,haiku,claude-haiku-5-5,3,10,10,,58205,4,17562,completed,
+2026-10,simple,simple-csv,sonnet,claude-sonnet-5-5,1,10,10,,55593,4,13810,completed,
+2026-10,simple,simple-csv,sonnet,claude-sonnet-5-5,2,10,10,,55515,4,11574,completed,
+2026-10,simple,simple-csv,sonnet,claude-sonnet-5-5,3,10,10,,55511,4,11552,completed,
+2026-10,simple,simple-csv,opus,claude-opus-5-5,1,10,10,,55596,4,11949,completed,
+2026-10,simple,simple-csv,opus,claude-opus-5-5,2,10,10,,66781,5,23284,completed,
+2026-10,simple,simple-csv,opus,claude-opus-5-5,3,10,10,,55848,4,15101,completed,
+2026-10,research,research-docs,haiku,claude-haiku-5-5,1,0,10,10,62459,36,25881,completed,strict 0/10: every answer carried an explanatory parenthetical; with the parenthetical stripped the same answers score 10/10
+2026-10,research,research-docs,haiku,claude-haiku-5-5,2,0,10,10,58084,6,16546,completed,strict 0/10: every answer carried an explanatory parenthetical; with the parenthetical stripped the same answers score 10/10
+2026-10,research,research-docs,haiku,claude-haiku-5-5,3,10,10,,59139,6,20541,completed,
+2026-10,research,research-docs,sonnet,claude-sonnet-5-5,1,10,10,,56359,5,11289,completed,
+2026-10,research,research-docs,sonnet,claude-sonnet-5-5,2,10,10,,56365,5,12487,completed,
+2026-10,research,research-docs,sonnet,claude-sonnet-5-5,3,10,10,,56237,5,13266,completed,
+2026-10,research,research-docs,opus,claude-opus-5-5,1,10,10,,57123,5,15178,completed,
+2026-10,research,research-docs,opus,claude-opus-5-5,2,10,10,,56617,4,12900,completed,
+2026-10,research,research-docs,opus,claude-opus-5-5,3,10,10,,56391,4,13147,completed,
+2026-10,logic,logic-rule,haiku,claude-haiku-5-5,1,8,15,,85036,25,461850,completed,
+2026-10,logic,logic-rule,haiku,claude-haiku-5-5,2,3,15,,82426,18,258708,completed,agent reported running pkill that may have killed haiku_1 search processes
+2026-10,logic,logic-rule,haiku,claude-haiku-5-5,3,1,15,,99808,57,808659,completed,
+2026-10,logic,logic-rule,sonnet,claude-sonnet-5-5,1,15,15,,75994,13,183382,completed,
+2026-10,logic,logic-rule,sonnet,claude-sonnet-5-5,2,8,15,,107926,64,956502,completed,stopped by the orchestrator after repeated identical completion notices (outputs already written); usage = last notice
+2026-10,logic,logic-rule,sonnet,claude-sonnet-5-5,3,15,15,,81868,21,526180,completed,usage = last of 3 notices
+2026-10,logic,logic-rule,opus,claude-opus-5-5,1,15,15,,70673,13,161292,completed,
+2026-10,logic,logic-rule,opus,claude-opus-5-5,2,,15,,,14,968651,incomplete,"stopped by the orchestrator (the time-out run): no predictions.csv was ever written, so no score. Killed agents report no usage, so tokens are blank; tool_uses counted from the agent transcript; duration_ms = first to last transcript timestamp (about 16 min), not the 25 min quoted in the published summary"
+2026-10,logic,logic-rule,opus,claude-opus-5-5,3,15,15,,70948,11,398500,completed,
