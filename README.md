@@ -151,6 +151,13 @@ broken submission; D2 gives 4/12 to the unfixed package and 12/12 to the fixed o
 could be rebuilt from the sub-agent transcripts and re-graded; all reproduce the recorded scores (the exception is D2/Opus, which was edited
 with shell commands). The submissions themselves are not included.
 
+## Roadmap
+
+- **Grok models (planned, not yet implemented).** The task suites and graders here do not depend on Claude.
+  I plan to run Grok models on the same tasks with the same `grade.py` scripts and publish the raw results
+  alongside the Claude runs. The current runner uses Claude Code sub-agents, so a separate runner for the
+  xAI API is needed first.
+
 ## License
 
 MIT, see `LICENSE`.
